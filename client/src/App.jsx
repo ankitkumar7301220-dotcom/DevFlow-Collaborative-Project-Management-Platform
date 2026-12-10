@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
+import DashboardPage from './features/dashboard/DashboardPage.jsx';
 
 function Home() {
   return (
@@ -8,7 +9,10 @@ function Home() {
         <Link className="brand" to="/">
           ◈ DevFlow
         </Link>
-        <span className="nav-note">Team workspace</span>
+        <div className="nav-links">
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/api-docs">API docs</Link>
+        </div>
       </nav>
       <section className="hero">
         <p className="eyebrow">COLLABORATE · PLAN · DELIVER</p>
@@ -22,8 +26,11 @@ function Home() {
           engineering team.
         </p>
         <div className="actions">
+          <Link className="primary" to="/dashboard">
+            Open dashboard
+          </Link>
           <a
-            className="primary"
+            className="secondary"
             href="https://github.com/rajan9test/DevFlow-Collaborative-Project-Management-Platform/issues"
           >
             Explore student issues
@@ -82,7 +89,13 @@ function ApiDocs() {
         <Link className="brand" to="/">
           ◈ DevFlow
         </Link>
-        <span className="nav-note">API documentation</span>
+        <div className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/api-docs" aria-current="page">
+            API docs
+          </Link>
+        </div>
       </nav>
       <section className="hero">
         <p className="eyebrow">REST API · /api/v1</p>
@@ -138,6 +151,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
       <Route path="/api-docs" element={<ApiDocs />} />
       <Route path="*" element={<Home />} />
     </Routes>
